@@ -8,7 +8,7 @@ hostname SW-GIAOVU
 !
 enable secret 5 $1$mnA1$UXzU6cjyU9rOmQwN2qKca1
 !
-username admin privilege 15 secret 5 $1$mnA2$Rw0ja0H.suN8U67nH96dF/
+username admin secret 5 $1$mnA2$Rw0ja0H.suN8U67nH96dF/
 !
 !
 !

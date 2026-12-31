@@ -8,7 +8,7 @@ hostname SW-PHONGHOC
 !
 enable secret 5 $1$mnA1$UXzU6cjyU9rOmQwN2qKca1
 !
-username admin privilege 15 secret 5 $1$mnA2$Rw0ja0H.suN8U67nH96dF/
+username admin secret 5 $1$mnA2$Rw0ja0H.suN8U67nH96dF/
 !
 !
 !
@@ -24,6 +24,7 @@ interface FastEthernet0/1
  switchport port-security maximum 1
  switchport port-security violation restrict
  switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0212.0000.207D
  mac-address 0212.0000.203b
  spanning-tree portfast
 !
@@ -33,6 +34,7 @@ interface FastEthernet0/2
  switchport port-security maximum 1
  switchport port-security violation restrict
  switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0212.0000.207F
  mac-address 0212.0000.203c
  spanning-tree portfast
 !
@@ -42,6 +44,7 @@ interface FastEthernet0/3
  switchport port-security maximum 1
  switchport port-security violation restrict
  switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0212.0000.2081
  mac-address 0212.0000.203d
  spanning-tree portfast
 !
