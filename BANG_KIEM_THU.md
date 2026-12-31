@@ -9,6 +9,9 @@ thực tế và minh chứng**. Phép thử nào thất bại thì ghi nguyên n
 - *(cần chụp)* ở cột Minh chứng = đã chạy và đạt, nhưng chưa lưu ảnh.
 - *(cần chụp)* ở **cả hai** cột = phép thử đã thiết kế nhưng **chưa chạy**. Không điền sẵn kết quả cho phép thử chưa chạy.
 
+Các ảnh trang web (08, 09, 10, 13, 19, 30) chụp **trước khi** trang được thêm dòng "Nhóm 6 - CSE3030",
+nên không có dòng này. Phần còn lại của trang không đổi.
+
 Địa chỉ do DHCP cấp có thể đổi theo thứ tự xin cấp phát khi mở lại file. Trước khi ping một
 máy nhận DHCP, luôn đọc IP hiện tại của máy đó bằng `ipconfig`.
 
@@ -94,7 +97,7 @@ máy nhận DHCP, luôn đọc IP hiện tại của máy đó bằng `ipconfig`
 
 | # | Nguồn | Đích / thao tác | Kết quả mong đợi | Kết quả thực tế | Minh chứng |
 |---|---|---|---|---|---|
-| 31 | LT-GV1 | Mở lại file, chờ hội tụ, mở portal | Dịch vụ hoạt động lại bình thường | Đạt | `08_MoLaiFile_Web_LT1.png` |
+| 31 | LT-GV1 | Mở lại file, chờ hội tụ, mở portal | Dịch vụ hoạt động lại bình thường | Đạt | *(cần chụp)* |
 | 32 | R-MA (CLI) | `show running-config` so với `show startup-config` | Hai bản giống nhau → đã `copy running-config startup-config` | *(cần chụp)* | |
 
 ### A8. Bảo vệ truy cập thiết bị

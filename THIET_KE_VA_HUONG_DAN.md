@@ -79,7 +79,7 @@ Chọn dải private 172.22.x.x để tách biệt với ví dụ của đề. /
 - HTTP bật trên server. Trang chủ được viết riêng cho trung tâm, có lịch học và thông tin dịch vụ dùng chung.
 - Wi-Fi: SSID **MINHAN-TEACHER**, **WPA2-PSK**, **AES**. Khóa thử nghiệm: **MinhAnLab2026!** (có dấu `!` cuối). Hai laptop đã lắp card WPC300N và dùng DHCP.
 - Hai switch dùng VLAN 1 trong phương án cơ bản; mỗi LAN được tách bởi một cổng router. Chưa triển khai VLAN theo phòng ban trên một đường trunk.
-- Bảo vệ truy cập thiết bị trên cả ba thiết bị IOS: `enable secret` và tài khoản `admin` privilege 15 (lưu dạng băm Cisco type 5), `service password-encryption`, `login local` trên console và VTY, banner cảnh báo. Trước đó cả ba thiết bị đặt `login` trên đường VTY **nhưng không có mật khẩu**, nên mọi phiên telnet đều bị từ chối với thông báo *"Password required, but none set"*. Mật khẩu thử nghiệm: `admin` / `MinhAn@Admin26`, enable secret `MinhAn@Enable26`.
+- Bảo vệ truy cập thiết bị trên cả ba thiết bị IOS: `enable secret` và tài khoản `admin` privilege 15 (lưu dạng băm Cisco type 5), `service password-encryption`, `login local` trên console và VTY, banner cảnh báo. Trước đó cả ba thiết bị đặt `login` trên đường VTY **nhưng không có mật khẩu**, nên mọi phiên telnet đều bị từ chối với thông báo *"Password required, but none set"*. Mật khẩu thử nghiệm: `admin` / `MinhAn@Admin26`, enable secret `MinhAn@Enable26`. Trên hai switch 2960, Packet Tracer bỏ phần `privilege 15`, nên đăng nhập xong phải gõ thêm `enable`; trên router thì vào thẳng `#`.
 - Các file `R-MA.txt`, `SW-GIAOVU.txt`, `SW-PHONGHOC.txt` chứa cấu hình IOS xuất từ bản mô phỏng đã lưu; `R-MA_MoRong_ACL.txt` và `SW-PHONGHOC_MoRong_PortSecurity.txt` là cấu hình của bản mở rộng.
 
 ## 5. Kết quả kiểm thử đại diện
@@ -87,19 +87,19 @@ Chọn dải private 172.22.x.x để tách biệt với ví dụ của đề. /
 | Nguồn | Đích / thao tác | Mong đợi | Kết quả thực tế / minh chứng |
 |---|---|---|---|
 | PC-GV1 | Desktop > IP Configuration | DHCP đúng LAN A, gateway, DNS | 172.22.10.11/27; gateway .1; DNS 172.22.10.5 |
-| PC-HV1 | Desktop > IP Configuration | DHCP đúng LAN B, gateway, DNS | Đạt; ảnh `05_DHCP_LAN_B.png` |
-| PC-GV1 | http://portal.minhan.test | Phân giải DNS và tải web | Đạt; ảnh `01_Web_LAN_A.png` |
-| PC-HV1 | http://portal.minhan.test | Web qua router từ PC LAN B | Đạt; ảnh `06_Web_PC_LAN_B.png` |
-| LT-GV2 | http://portal.minhan.test | Web qua Wi-Fi WPA2 từ LAN B | Đạt; ảnh `03_Web_Wifi_LAN_B.png` |
+| PC-HV1 | Desktop > IP Configuration | DHCP đúng LAN B, gateway, DNS | Đạt; ảnh [`04_DHCP_PC-HV1`](minh_chung/04_DHCP_PC-HV1.png) |
+| PC-GV1 | http://portal.minhan.test | Phân giải DNS và tải web | Đạt; ảnh [`08_Web_PC-GV1_TenMien`](minh_chung/08_Web_PC-GV1_TenMien.png) |
+| PC-HV1 | http://portal.minhan.test | Web qua router từ PC LAN B | Đạt; ảnh [`10_Web_PC-HV1`](minh_chung/10_Web_PC-HV1.png) |
+| LT-GV1 | http://portal.minhan.test | Web qua Wi-Fi WPA2 từ LAN B | Đạt; ảnh [`13_Web_Wifi_LT-GV1`](minh_chung/13_Web_Wifi_LT-GV1.png) |
 | PC-HV1 | Simple PDU tới SRV-PORTAL | ICMP giữa hai LAN | Successful |
-| PC-GV1 | Simple PDU tới PC-HV3 | ICMP chiều LAN A sang LAN B | Successful sau khi gửi lại; ảnh `04_KetNoi_HaiLAN.png` |
-| LT-GV2 | ping 172.22.10.6 | Liên lạc máy in qua Wi-Fi và router | 4/4 phản hồi, 0% mất gói; ảnh `02_Wifi_Ping_MayIn.png` |
-| Các PDU đã tạo | Chạy lại trong Simulation Mode | Quan sát truyền gói qua switch/router/AP | Cả 4 PDU báo Successful; ảnh `07_Simulation_ICMP.png` |
-| LT-GV1 | Mở lại file cuối, chờ mạng lên, truy cập portal | Cấu hình và dịch vụ hoạt động sau khi nạp lại | Đạt; ảnh `08_MoLaiFile_Web_LT1.png` |
+| PC-GV1 | Simple PDU tới PC-HV3 | ICMP chiều LAN A sang LAN B | Successful sau khi gửi lại; ảnh [`17_Simulation_PC-GV1_PC-HV3`](minh_chung/17_Simulation_PC-GV1_PC-HV3.png) |
+| LT-GV2 | ping 172.22.10.6 | Liên lạc máy in qua Wi-Fi và router | 4/4 phản hồi, 0% mất gói; ảnh [`16_MayIn_LT-GV2_Wifi`](minh_chung/16_MayIn_LT-GV2_Wifi.png) |
+| Các PDU đã tạo | Chạy lại trong Simulation Mode | Quan sát truyền gói qua switch/router/AP | Cả 4 PDU báo Successful (không lưu ảnh) |
+| LT-GV1 | Mở lại file cuối, chờ mạng lên, truy cập portal | Cấu hình và dịch vụ hoạt động sau khi nạp lại | Đạt (không lưu ảnh) |
 
 Một số Simple PDU đầu tiên đã báo Failed trước khi gửi lại. Các gói gửi lại và phép ping bốn gói đã thành công. Khi mạng vừa khởi động hoặc mới đổi bảo mật Wi-Fi, cần chờ kết nối, DHCP và quá trình ARP hoàn tất rồi thử lại; không kết luận lỗi định tuyến chỉ từ một Simple PDU đầu tiên. Lịch sử thử được giữ để đối chiếu.
 
-Các kết quả trên là phép thử đại diện đã thực hiện, không phải khẳng định đã thử mọi cặp thiết bị. Bảng kiểm thử đầy đủ theo đúng mẫu của đề bài nằm trong [`BANG_KIEM_THU.md`](BANG_KIEM_THU.md): các phép thử còn thiếu (ping giữa hai PC cùng LAN, ping gateway mỗi LAN, IP của đủ 6 PC và 2 laptop, `tracert`, `show ip route`, `show ip dhcp binding`) đã được liệt kê sẵn kèm kết quả mong đợi, đánh dấu *(cần chụp)* để nhóm tự chạy và chụp bổ sung.
+Các kết quả trên là phép thử đại diện đã thực hiện, không phải khẳng định đã thử mọi cặp thiết bị. Bảng kiểm thử đầy đủ theo đúng mẫu của đề bài nằm trong [`BANG_KIEM_THU.md`](BANG_KIEM_THU.md), kèm kết quả thực tế và ảnh minh chứng. Dòng nào còn thiếu ảnh hoặc chưa chạy được đánh dấu *(cần chụp)*.
 
 ## 6. Cách mở và trình bày
 

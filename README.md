@@ -193,7 +193,7 @@ File mô phỏng: `CSE3030_2_Nhom6_MinhAn_MoRong_ACL.pkt`.
    ping 172.22.10.6    # Ping máy in
    ping 172.22.10.5    # Ping server
    ```
-5. Mở tab **CLI** của router/switch sẽ phải đăng nhập: `admin` / `MinhAn@Admin26`, sau đó `enable` với `MinhAn@Enable26`.
+5. Mở tab **CLI** của router/switch sẽ phải đăng nhập: `admin` / `MinhAn@Admin26`. Router vào thẳng `R-MA#`; trên hai switch phải gõ thêm `enable` với `MinhAn@Enable26`.
 
 Hướng dẫn đầy đủ kèm **kịch bản demo 8 bước**, câu trả lời cho các câu hỏi giảng viên hay hỏi
 và bảng xử lý sự cố: [`HUONG_DAN_SU_DUNG_VA_DEMO.md`](HUONG_DAN_SU_DUNG_VA_DEMO.md).

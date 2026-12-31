@@ -260,6 +260,24 @@ http://portal.minhan.test
 
 **Nếu laptop chưa kết nối:** vào **PC Wireless → Connect** → chọn `MINHAN-TEACHER` → **Connect** → nhập mật khẩu `MinhAnLab2026!`.
 
+### Nếu giảng viên muốn xem kết nối Wi-Fi bằng mật khẩu
+
+**Cách A — thêm một laptop mới:**
+
+1. Kéo một **Laptop-PT** vào gần `AP-GIANGVIEN`, mở tab **Physical**.
+2. Bấm nút nguồn để **tắt máy**, kéo card mạng đang gắn ra ngoài, kéo **WPC300N** vào khe trống, rồi **bật máy** lại.
+3. **Desktop → PC Wireless → Connect** → **Refresh** → chọn `MINHAN-TEACHER` → **Connect** → nhập `MinhAnLab2026!`.
+
+✅ **Đúng là khi:** có vạch sóng nối laptop với AP, `ipconfig` ra IP `172.22.20.` và mở được trang web nội bộ.
+
+**Cách B — cho thấy sai mật khẩu thì không vào được:**
+
+1. `LT-GV2` → **Config → Wireless0** → sửa mật khẩu thành chuỗi sai, ví dụ `12345678`.
+2. Vạch sóng nối với AP mất, laptop không còn vào được mạng.
+3. Nhập lại đúng `MinhAnLab2026!` thì kết nối trở lại.
+
+⚠️ Demo xong **đừng bấm Save**. Đóng file và chọn **No**, để file nộp vẫn đúng 14 thiết bị.
+
 ---
 
 ## Feature 7: Kiểm tra máy in
@@ -478,6 +496,8 @@ show port-security address
 
 ✅ **Đúng là khi:** có 3 dòng kiểu **SecureSticky** cho `Fa0/1`, `Fa0/2`, `Fa0/3`. Mỗi dòng là MAC của máy đang cắm ở cổng đó (PC-HV1, PC-HV2, PC-HV3). Switch đã "ghi nhớ" máy nào được phép cắm vào cổng nào.
 
+⚠️ Ba MAC này đang nằm trong **running-config**. Muốn switch vẫn nhớ sau khi khởi động lại (`reload`) thì phải chạy `copy running-config startup-config`.
+
 💡 **Hiểu nhanh:** mỗi ổ cắm mạng ở phòng học chỉ cho **một máy** dùng. Ai rút máy ra cắm thiết bị lạ vào thì bị chặn. Riêng ổ cắm của bộ phát Wi-Fi thì **không khoá**, vì nhiều laptop cùng đi qua ổ đó.
 
 ---
@@ -489,10 +509,10 @@ show port-security address
 **Bước 2:** Bấm **Windows + Shift + S** (Windows) hoặc **Cmd + Shift + 4** (Mac), kéo khung chụp vùng có kết quả.
 
 **Bước 3:** Lưu vào thư mục `minh_chung/`, đặt tên theo số tiếp theo, ví dụ:
-- `25_Ping_PC-GV1_PC-GV2.png`
-- `26_Tracert_PC-HV1_MayChu.png`
+- `32_Simulation_DNS_HTTP_PC-HV1.png`
+- `33_R-MA_Running_Startup.png`
 
-(Ảnh 01–24 đã có sẵn trong thư mục.)
+(Ảnh 01–31 đã có sẵn trong thư mục.)
 
 **Bước 4:** Mở file `BANG_KIEM_THU.md`, tìm dòng tương ứng, thay chữ *(cần chụp)* bằng kết quả bạn thấy, và ghi tên file ảnh vào cột Minh chứng.
 

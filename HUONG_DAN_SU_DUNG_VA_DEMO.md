@@ -253,3 +253,88 @@ của phần mở rộng.
 6 PC, 2 laptop là **thiết bị đại diện** theo mức tối thiểu của đề bài, đủ để kiểm thử liên lạc
 trong cùng LAN và giữa hai LAN. Kế hoạch địa chỉ mới là chỗ thể hiện quy mô 30 người: dải DHCP
 đã tính đủ chỗ cho toàn bộ người dùng thật.
+
+### Địa chỉ IP
+
+**VLSM là gì?**
+Là dùng các subnet mask có độ dài khác nhau theo nhu cầu từng mạng con. Ở đây là `/27` cho
+Giáo vụ và `/26` cho Phòng học.
+
+**`/27` cũng đủ cho 22 người ở Phòng học, sao lại chọn `/26`?**
+`/27` chỉ có 30 địa chỉ host, trừ 22 người còn 8, lại phải để dành cho gateway, switch và dự
+phòng. `/26` có 62 địa chỉ nên còn chỗ tăng trưởng.
+
+**Vì sao dùng được `172.22.x.x`?**
+Dải `172.16.0.0 – 172.31.255.255` là địa chỉ private theo RFC 1918.
+
+**Vì sao hai subnet phải đi qua router?**
+Mỗi subnet là một miền broadcast riêng. Switch lớp 2 chỉ chuyển khung theo MAC, không chuyển
+gói giữa hai subnet.
+
+### DHCP, DNS, ARP
+
+**DHCP cấp địa chỉ thế nào? Router chọn pool ra sao?**
+Bốn bước DORA: Discover → Offer → Request → Acknowledge. Discover là broadcast UDP từ cổng 68
+tới cổng 67, nguồn `0.0.0.0`. Router lấy IP của cổng nhận gói (`172.22.10.1` hoặc
+`172.22.20.1`) rồi chọn pool có `network` chứa IP đó.
+
+**Mở `portal.minhan.test` thì chuyện gì xảy ra?**
+PC hỏi DNS (UDP 53) → nhận `172.22.10.5` → bắt tay TCP ba bước → gửi HTTP (TCP 80).
+
+**Vì sao TTL lúc 128, lúc 127, lúc 255?**
+PC và máy chủ gửi đi với TTL 128. Cùng LAN thì giữ nguyên 128, qua một router còn 127. Router
+trả lời với TTL 255.
+
+**Vì sao gói ping đầu tiên hay mất?**
+Máy gửi hoặc router phải hỏi ARP để biết MAC của chặng kế tiếp trước khi gửi được gói.
+
+**IP `169.254.x.x` nghĩa là gì?**
+Máy không nhận được DHCP nên tự gán địa chỉ APIPA.
+
+### Switch và port-security
+
+**Switch học MAC thế nào?**
+Đọc MAC **nguồn** của khung đi vào và ghi cặp MAC – cổng vào bảng MAC. Khi chuyển khung thì
+tra MAC **đích**: có trong bảng thì gửi đúng cổng, chưa có hoặc là broadcast thì gửi ra mọi
+cổng trừ cổng nhận. Xem bằng `show mac-address-table`.
+
+**Collision domain và broadcast domain khác nhau ra sao?**
+Mỗi cổng switch là một collision domain. Cả subnet là một broadcast domain.
+
+**Vì sao phải chờ khoảng 30 giây mạng mới thông?**
+Cổng uplink `G0/1` của switch đi qua hai trạng thái STP là listening (15 giây) và learning
+(15 giây). Các cổng nối thiết bị đầu cuối có `spanning-tree portfast` nên lên ngay.
+
+**Ba chế độ violation khác nhau thế nào?**
+`protect` bỏ gói và không báo; `restrict` bỏ gói, có ghi log và tăng bộ đếm; `shutdown` tắt
+cổng. Nhóm chọn `restrict` để cổng không bị tắt khi cắm nhầm.
+
+**MAC sticky có mất khi reload không?**
+Có, nếu chưa chạy `copy running-config startup-config`. Hiện trong file mở rộng, ba MAC đã học
+nằm ở running-config; startup-config mới chỉ có lệnh `sticky`, nên sau reload switch sẽ học lại.
+
+**Các cổng không dùng thì sao?**
+Hiện vẫn mở, đây là một hạn chế. `SW-GIAOVU` trống Fa0/6–24 và G0/2; `SW-PHONGHOC` trống
+Fa0/5–24 và G0/2. Cách xử lý là `shutdown` các cổng đó.
+
+### ACL (phần mở rộng)
+
+Giải thích từng dòng lệnh, vị trí đặt, thứ tự dòng, lỗi E6 và cách đọc `show access-lists`
+nằm ở mục 4 của [`MO_RONG_ACL.md`](MO_RONG_ACL.md). Vài câu hay bị hỏi thêm:
+
+**Vì sao dùng extended mà không dùng standard?**
+Standard chỉ lọc theo IP nguồn, không phân biệt được "web thì cho, ping thì chặn". Extended lọc
+theo nguồn, đích, giao thức và cổng.
+
+**Laptop Wi-Fi có bị ACL áp dụng không?**
+Có. Laptop nhận IP thuộc `172.22.20.0/26` và cũng đi vào router qua `G0/1`.
+
+**Muốn chèn thêm một luật thì làm sao?**
+Vào `ip access-list extended PHONGHOC-IN` rồi gõ luật kèm số thứ tự, ví dụ `45 permit ...`,
+luật sẽ nằm giữa dòng 40 và 50.
+
+### Wi-Fi
+
+**AP có mật khẩu không?**
+Wi-Fi có: WPA2-PSK/AES, khóa `MinhAnLab2026!`. Bản thân thiết bị AccessPoint-PT trong Packet
+Tracer không có CLI hay tài khoản quản trị; AP thật thì có.
