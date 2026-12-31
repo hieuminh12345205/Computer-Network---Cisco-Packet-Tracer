@@ -80,7 +80,6 @@ máy nhận DHCP, luôn đọc IP hiện tại của máy đó bằng `ipconfig`
 | 26 | LT-GV1 | `http://portal.minhan.test` | Mở được trang qua sóng Wi-Fi | Đạt (chạy trên LT-GV1) | [`13_Web_Wifi_LT-GV1`](minh_chung/13_Web_Wifi_LT-GV1.png) |
 | 27 | LT-GV2 | `ping 172.22.10.6` (máy in) | 4/4 phản hồi | 4/4, mất 0%, TTL=127, thời gian 12–32 ms (Wi-Fi chậm hơn dây) | [`16_MayIn_LT-GV2_Wifi`](minh_chung/16_MayIn_LT-GV2_Wifi.png) |
 | 28 | PC-GV1 | `ping 172.22.10.6` | 4/4 phản hồi (máy in cùng LAN) | 4/4, TTL=128 (cùng LAN, không qua router) | [`14_MayIn_PC-GV1`](minh_chung/14_MayIn_PC-GV1.png) |
-
 | 28b | PC-HV1 | `ping 172.22.10.6` | 4/4 phản hồi (khác LAN, qua router) | 4/4, TTL=127 | [`15_MayIn_PC-HV1`](minh_chung/15_MayIn_PC-HV1.png) |
 
 > Đề bài ghi rõ: **không yêu cầu mô phỏng in tài liệu thực tế**, chỉ cần chứng minh máy in
